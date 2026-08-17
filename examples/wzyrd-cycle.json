@@ -1,0 +1,109 @@
+{
+  "cycle": 1,
+  "objective": {
+    "name": "Increase qualified interest in WZYRD garments without diluting the world",
+    "metric": "garment_product_click_rate"
+  },
+  "constraints": {
+    "maxExperimentBudget": 150,
+    "requiresHumanApproval": true
+  },
+  "signals": [
+    {
+      "id": "signal-site-eye-language",
+      "source": "WZYRD site visual audit",
+      "observedAt": "2026-08-16T18:00:00.000Z",
+      "dimension": "visual_coherence",
+      "value": 0.84,
+      "confidence": 0.82,
+      "evidence": "The eye motif recurs across album art, site interactions, and garment graphics."
+    },
+    {
+      "id": "signal-product-detail-clicks",
+      "source": "aggregated storefront analytics",
+      "observedAt": "2026-08-16T18:00:00.000Z",
+      "dimension": "product_detail_interest",
+      "value": 0.14,
+      "confidence": 0.67,
+      "evidence": "Visitors who see close garment details are more likely to open a product page."
+    },
+    {
+      "id": "signal-premium-restraint",
+      "source": "design review",
+      "observedAt": "2026-08-16T18:00:00.000Z",
+      "dimension": "premium_perception",
+      "value": 0.71,
+      "confidence": 0.58,
+      "evidence": "A restrained front mark paired with a narrative back graphic reads as more considered."
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "hypothesis-world-linked-garment-cameo",
+      "statement": "A subtle garment cameo inside the music experience will increase qualified product clicks.",
+      "targetMetric": "garment_product_click_rate",
+      "expectedDirection": "increase",
+      "signalIds": [
+        "signal-site-eye-language",
+        "signal-product-detail-clicks"
+      ],
+      "confidence": 0.62,
+      "risk": 0.18,
+      "estimatedCost": 40
+    },
+    {
+      "id": "hypothesis-centered-album-eye",
+      "statement": "A centered album-specific eye on the chest will outperform a pocket-position mark while preserving premium restraint.",
+      "targetMetric": "garment_product_click_rate",
+      "expectedDirection": "increase",
+      "signalIds": [
+        "signal-site-eye-language",
+        "signal-premium-restraint"
+      ],
+      "confidence": 0.55,
+      "risk": 0.22,
+      "estimatedCost": 85
+    }
+  ],
+  "experiments": [
+    {
+      "id": "experiment-garment-cameo-001",
+      "hypothesisId": "hypothesis-world-linked-garment-cameo",
+      "variant": "Narrative garment cameo below album details",
+      "audience": "25% of incantations visitors",
+      "channel": "WZYRD website",
+      "budget": 20,
+      "status": "completed"
+    },
+    {
+      "id": "experiment-centered-eye-001",
+      "hypothesisId": "hypothesis-centered-album-eye",
+      "variant": "Centered eye versus left-chest eye mockup",
+      "audience": "returning site visitors",
+      "channel": "WZYRD website",
+      "budget": 35,
+      "status": "completed"
+    }
+  ],
+  "outcomes": [
+    {
+      "experimentId": "experiment-garment-cameo-001",
+      "metric": "garment_product_click_rate",
+      "value": 0.082,
+      "baseline": 0.061,
+      "sampleSize": 86,
+      "cost": 20,
+      "observedAt": "2026-08-16T23:00:00.000Z"
+    },
+    {
+      "experimentId": "experiment-centered-eye-001",
+      "metric": "garment_product_click_rate",
+      "value": 0.071,
+      "baseline": 0.066,
+      "sampleSize": 42,
+      "cost": 35,
+      "observedAt": "2026-08-16T23:00:00.000Z"
+    }
+  ],
+  "lineage": []
+}
